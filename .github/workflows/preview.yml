@@ -54,8 +54,11 @@ jobs:
           retention-days: 1
 
   preview:
-    # Fork PRs don't get repository secrets, so they are built but not deployed.
-    if: github.event.pull_request.head.repo.full_name == github.repository
+    # Fork PRs and Dependabot-triggered runs don't get repository secrets, so they are
+    # built but not deployed.
+    if: >-
+      github.event.pull_request.head.repo.full_name == github.repository &&
+      github.actor != 'dependabot[bot]'
     needs: build
     runs-on: ubuntu-latest
     permissions:
